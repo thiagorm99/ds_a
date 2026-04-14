@@ -1,54 +1,71 @@
 public class Main {
 
-    public static void main(String[] args) {
-        int[] array = new int[10];
+    public static void mergeSort(int[] array, int inicio, int fim) {
+        if (inicio < fim) {
+            int meio = (inicio + fim) / 2;
 
-        for (int i = 0; i < array.length; i++) {
-            array[i] = (int) Math.floor(Math.random() * array.length);
-        }
+            mergeSort(array, inicio, meio);
+            mergeSort(array, meio + 1, fim);
 
-        System.out.println("Antes:");
-        for (int i = 0; i < array.length; i++) {
-            System.out.print(array[i] + " ");
-        }
-
-        quicksort(array, 0, array.length - 1);
-
-        System.out.println("\nDepois:");
-        for (int i = 0; i < array.length; i++) {
-            System.out.print(array[i] + " ");
+            merge(array, inicio, meio, fim);
         }
     }
 
-    public static void quicksort(int[] array, int esquerda, int direita){
-        if (esquerda < direita) {
-            int p = particao(array, esquerda, direita);
-            quicksort(array, esquerda, p);
-            quicksort(array, p + 1, direita);
-        }
-    }
+    public static void merge(int[] array, int inicio, int meio, int fim) {
+        int n1 = meio - inicio + 1;
+        int n2 = fim - meio;
 
-    static int particao(int[] array, int esquerda, int direita){
-        int pivo = array[(esquerda + direita) / 2];
-        int i = esquerda - 1;
-        int j = direita + 1;
+        int[] esquerda = new int[n1];
+        int[] direita = new int[n2];
 
-        while (true) {
-            do {
+        for (int i = 0; i < n1; i++)
+            esquerda[i] = array[inicio + i];
+
+        for (int j = 0; j < n2; j++)
+            direita[j] = array[meio + 1 + j];
+
+        int i = 0, j = 0, k = inicio;
+
+        while (i < n1 && j < n2) {
+            if (esquerda[i] <= direita[j]) {
+                array[k] = esquerda[i];
                 i++;
-            } while (array[i] < pivo);
-
-            do {
-                j--;
-            } while (array[j] > pivo);
-
-            if (i >= j) {
-                return j;
+            } else {
+                array[k] = direita[j];
+                j++;
             }
-
-            int aux = array[i];
-            array[i] = array[j];
-            array[j] = aux;
+            k++;
         }
+
+        while (i < n1) {
+            array[k] = esquerda[i];
+            i++;
+            k++;
+        }
+
+        while (j < n2) {
+            array[k] = direita[j];
+            j++;
+            k++;
+        }
+    }
+
+    public static void imprimirArray(int[] array) {
+        for (int num : array) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        int[] array = {38, 27, 43, 3, 9, 82, 10};
+
+        System.out.println("Array original:");
+        imprimirArray(array);
+
+        mergeSort(array, 0, array.length - 1);
+
+        System.out.println("Array ordenado:");
+        imprimirArray(array);
     }
 }
