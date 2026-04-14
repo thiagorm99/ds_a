@@ -6,15 +6,14 @@ import java.util.Stack;
 public class Main {
 
     public static void main(String[] args) {
-        Queue<String> queue = new LinkedList<String>();
+        LinkedList<String> linkedList = new LinkedList<String>();
 
-        queue.offer("thiago");
-        queue.offer("carla");
-        queue.offer("joao");
-        queue.offer("ana");
+        linkedList.push("A");
+        linkedList.push("B");
+        linkedList.push("C");
+        linkedList.push("D");
+        linkedList.push("F");
 
-        queue.poll();
-
-        System.err.println(queue);
+        System.err.println(linkedList);
     }
 }
